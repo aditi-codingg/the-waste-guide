@@ -12,10 +12,12 @@
 <body>
     <header>
         <h2>the waste guide.</h2>
-        <nav>
-            <a href="#search">Find a bin</a>
-            <a href="#about">About</a>
-        </nav>
+<nav>
+    <a href="#search">Waste Guide</a>
+    <a href="#pollution">Pollution</a>
+    <a href="#actions">Take Action</a>
+    <a href="#profile">My Profile</a>
+</nav>
     </header>
 
     <main>
@@ -39,6 +41,57 @@
         </section>
     </main>
 
+   <section id="pollution">
+    <p class="eyebrow">UNDERSTANDING OUR PLANET</p>
+    <h2>Pollution affects us all.</h2>
+    <p>Learn about the different types of pollution and how they affect our environment.</p>
+
+    <div class="cards">
+        <div class="card">
+            <span>🌫️</span>
+            <h3>Air Pollution</h3>
+            <p>Caused by vehicle emissions, factories and burning fossil fuels.</p>
+        </div>
+
+        <div class="card">
+            <span>🌊</span>
+            <h3>Water Pollution</h3>
+            <p>Waste, chemicals and plastics can contaminate our water.</p>
+        </div>
+
+        <div class="card">
+            <span>🌱</span>
+            <h3>Land Pollution</h3>
+            <p>Litter and improper waste disposal can damage ecosystems.</p>
+        </div>
+    </div>
+</section>
+
+<section id="actions">
+    <p class="eyebrow">MAKE A DIFFERENCE</p>
+    <h2>Small actions matter.</h2>
+    <ul>
+        <li>Reduce single-use plastics.</li>
+        <li>Recycle materials correctly.</li>
+        <li>Use reusable water bottles.</li>
+        <li>Keep local parks and streets clean.</li>
+        <li>Conserve water and electricity.</li>
+    </ul>
+</section>
+
+<section id="profile">
+    <p class="eyebrow">YOUR SPACE</p>
+    <h2>My Profile</h2>
+    <p>Create a simple profile for your sustainability journey.</p>
+
+    <div class="result-card">
+        <h3>Welcome!</h3>
+        <input id="username" type="text" placeholder="Enter your username">
+        <button onclick="saveProfile()">Save Profile</button>
+        <h3 id="welcome"></h3>
+        <p id="profileMessage">Your journey towards a greener future starts here.</p>
+    </div>
+</section>
     <footer>the waste guide. · Know what goes where.</footer>
 
     <script>
