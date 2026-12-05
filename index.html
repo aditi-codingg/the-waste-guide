@@ -154,32 +154,43 @@
 
         <!-- PROFILE -->
         <section id="profile">
-            <p class="eyebrow">YOUR SPACE</p>
+          <section id="profile">
+    <p class="eyebrow">YOUR SPACE</p>
+    <h2>My Sustainability Journey</h2>
+    <p>Track your progress and celebrate the little things.</p>
 
-            <h2>My Profile</h2>
+    <div class="profile-card">
 
-            <p>Create a simple profile for your sustainability journey.</p>
+        <h3 id="welcome">Welcome!</h3>
 
-            <div class="result-card">
-                <h3>Welcome!</h3>
+        <input id="username" type="text"
+            placeholder="Enter your username">
 
-                <input
-                    id="username"
-                    type="text"
-                    placeholder="Enter your username"
-                >
+        <button onclick="saveProfile()">Save Name</button>
 
-                <button onclick="saveProfile()">Save Profile</button>
+        <div class="progress-area">
+            <p>YOUR PROGRESS</p>
+            <h2 id="progressCount">0 / 5</h2>
 
-                <h3 id="welcome"></h3>
-
-                <p id="profileMessage">
-                    Your journey towards a greener future starts here.
-                </p>
+            <div class="progress-bar">
+                <div id="progressFill"></div>
             </div>
-        </section>
 
-    </main>
+            <p id="progressMessage">Your journey starts here!</p>
+        </div>
+
+        <div class="goals">
+            <h3>My Sustainability Goals</h3>
+
+            <label><input type="checkbox" class="goal"> Use a reusable water bottle</label>
+            <label><input type="checkbox" class="goal"> Recycle correctly</label>
+            <label><input type="checkbox" class="goal"> Avoid single-use plastics</label>
+            <label><input type="checkbox" class="goal"> Help keep my community clean</label>
+            <label><input type="checkbox" class="goal"> Save water and electricity</label>
+        </div>
+
+    </div>
+</section>
 
     <!-- FOOTER -->
     <footer>
