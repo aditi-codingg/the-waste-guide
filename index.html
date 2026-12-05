@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Waste Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h2>the waste guide.</h2>
+        <nav>
+            <a href="#search">Find a bin</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="search">
+            <p class="eyebrow">A BETTER WAY TO DISPOSE</p>
+            <h1>Not sure where<br>it goes?</h1>
+            <p>Search an everyday item to find out how to dispose of it.</p>
+
+            <div class="search-box">
+                <input id="itemInput" type="text"
+                    placeholder="Search an item...">
+                <button onclick="findItem()">Search</button>
+            </div>
+
+            <div id="result"></div>
+        </section>
+
+        <section id="about">
+            <h2>Dispose better.</h2>
+            <p>Making the right disposal choice starts with knowing where things go.</p>
+        </section>
+    </main>
+
+    <footer>the waste guide. · Know what goes where.</footer>
+
+    <script>
+        const items = {
+            "banana peel": {
+                bin: "Organics",
+                info: "Place in your organics bin if your local program accepts food scraps."
+            },
+            "plastic bottle": {
+                bin: "Recycling",
+                info: "Empty the bottle and check your local recycling rules."
+            },
+            "pizza box": {
+                bin: "Check local rules",
+                info: "Clean cardboard may be recyclable. Greasy or food-soiled sections may need another disposal route."
+            }
+        };
+
+        function findItem() {
+            const input = document.getElementById("itemInput").value.toLowerCase().trim();
+            const result = document.getElementById("result");
+
+            if (items[input]) {
+                result.innerHTML = `
+                    <h2>${items[input].bin}</h2>
+                    <p>${items[input].info}</p>
+                `;
+            } else {
+                result.innerHTML = `
+                    <h2>Item not found</h2>
+                    <p>Try banana peel, plastic bottle, or pizza box.</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
