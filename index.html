@@ -42,36 +42,93 @@
 
     <script>
         const items = {
-            "banana peel": {
-                bin: "Organics",
-                info: "Place in your organics bin if your local program accepts food scraps."
-            },
-            "plastic bottle": {
-                bin: "Recycling",
-                info: "Empty the bottle and check your local recycling rules."
-            },
-            "pizza box": {
-                bin: "Check local rules",
-                info: "Clean cardboard may be recyclable. Greasy or food-soiled sections may need another disposal route."
-            }
+          
+const items = {
+    "banana peel": {
+        bin: "Organics",
+        info: "Place food scraps in your organics bin where accepted."
+    },
+    "apple": {
+        bin: "Organics",
+        info: "Fruit scraps can go in organics where accepted."
+    },
+    "eggshells": {
+        bin: "Organics",
+        info: "Eggshells can go in organics where accepted."
+    },
+    "coffee grounds": {
+        bin: "Organics",
+        info: "Coffee grounds can go in organics where accepted."
+    },
+    "plastic bottle": {
+        bin: "Recycling",
+        info: "Empty the bottle and check local recycling rules."
+    },
+    "cardboard": {
+        bin: "Recycling",
+        info: "Flatten clean cardboard before recycling."
+    },
+    "newspaper": {
+        bin: "Recycling",
+        info: "Keep newspaper clean and dry."
+    },
+    "aluminum can": {
+        bin: "Recycling",
+        info: "Empty the can before recycling."
+    },
+    "tissue": {
+        bin: "Garbage",
+        info: "Used tissues generally go in garbage."
+    },
+    "chip bag": {
+        bin: "Garbage",
+        info: "Check local rules for flexible packaging."
+    },
+    "pizza box": {
+        bin: "Garbage",
+        info: "Food-soiled cardboard may not be accepted for recycling."
+    },
+    "broken ceramic": {
+        bin: "Garbage",
+        info: "Wrap safely before disposal."
+    }
+};
+
         };
 
         function findItem() {
-            const input = document.getElementById("itemInput").value.toLowerCase().trim();
-            const result = document.getElementById("result");
+          
+function findItem() {
+    let input = document.getElementById("itemInput").value.toLowerCase().trim();
 
-            if (items[input]) {
-                result.innerHTML = `
-                    <h2>${items[input].bin}</h2>
-                    <p>${items[input].info}</p>
-                `;
-            } else {
-                result.innerHTML = `
-                    <h2>Item not found</h2>
-                    <p>Try banana peel, plastic bottle, or pizza box.</p>
-                `;
-            }
-        }
+    const aliases = {
+        "pizza": "pizza box",
+        "bottle": "plastic bottle",
+        "banana": "banana peel",
+        "apple core": "apple",
+        "can": "aluminum can"
+    };
+
+    input = aliases[input] || input;
+
+    const result = document.getElementById("result");
+
+    if (items[input]) {
+        result.innerHTML = `
+            <div class="result-card">
+                <p class="eyebrow">YOUR DISPOSAL GUIDE</p>
+                <h2>${items[input].bin}</h2>
+                <p>${items[input].info}</p>
+            </div>`;
+    } else {
+        result.innerHTML = `
+            <div class="result-card">
+                <h2>Item not found</h2>
+                <p>Try another everyday item.</p>
+            </div>`;
+    }
+}
+
     </script>
 </body>
 </html>
