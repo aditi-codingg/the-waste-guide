@@ -42,59 +42,198 @@
 
     <script>
           
+
 const items = {
+    // ORGANICS
     "banana peel": {
         bin: "Organics",
-        info: "Place food scraps in your organics bin where accepted."
+        info: "Place in your Green Cart."
     },
     "apple": {
         bin: "Organics",
-        info: "Fruit scraps can go in organics where accepted."
+        info: "Fruit scraps belong in your Green Cart."
+    },
+    "apple core": {
+        bin: "Organics",
+        info: "Place fruit scraps in your Green Cart."
+    },
+    "orange peel": {
+        bin: "Organics",
+        info: "Place fruit peels in your Green Cart."
+    },
+    "potato peels": {
+        bin: "Organics",
+        info: "Food scraps belong in your Green Cart."
     },
     "eggshells": {
         bin: "Organics",
-        info: "Eggshells can go in organics where accepted."
+        info: "Eggshells are accepted in the Green Cart."
     },
     "coffee grounds": {
         bin: "Organics",
-        info: "Coffee grounds can go in organics where accepted."
+        info: "Place coffee grounds and filters in your Green Cart."
     },
-    "pizza": {
+    "tea bags": {
         bin: "Organics",
-        info: "Leftover pizza and food scraps can go in organics where accepted."
+        info: "Tea bags are accepted in the Green Cart."
     },
+    "bread": {
+        bin: "Organics",
+        info: "Bread and baked goods belong in the Green Cart."
+    },
+    "rice": {
+        bin: "Organics",
+        info: "Leftover rice belongs in the Green Cart."
+    },
+    "pasta": {
+        bin: "Organics",
+        info: "Leftover pasta belongs in the Green Cart."
+    },
+    "meat": {
+        bin: "Organics",
+        info: "Meat scraps are accepted in the Green Cart."
+    },
+    "bones": {
+        bin: "Organics",
+        info: "Food bones are accepted in the Green Cart."
+    },
+    "paper towels": {
+        bin: "Organics",
+        info: "Used paper towels can go in the Green Cart."
+    },
+    "tissue": {
+        bin: "Organics",
+        info: "Used tissues belong in the Green Cart."
+    },
+    "houseplant": {
+        bin: "Organics",
+        info: "Houseplants are accepted in the Green Cart."
+    },
+
+    // RECYCLING
     "plastic bottle": {
         bin: "Recycling",
-        info: "Empty the bottle and check local recycling rules."
+        info: "Empty the bottle before recycling."
     },
-    "cardboard": {
+    "water bottle": {
         bin: "Recycling",
-        info: "Flatten clean cardboard before recycling."
+        info: "Empty the plastic bottle before recycling."
     },
-    "newspaper": {
+    "milk carton": {
         bin: "Recycling",
-        info: "Keep newspaper clean and dry."
+        info: "Empty the carton before recycling."
+    },
+    "juice carton": {
+        bin: "Recycling",
+        info: "Empty the carton before recycling."
     },
     "aluminum can": {
         bin: "Recycling",
         info: "Empty the can before recycling."
     },
-    "tissue": {
-        bin: "Garbage",
-        info: "Used tissues generally go in garbage."
+    "tin can": {
+        bin: "Recycling",
+        info: "Empty metal food cans before recycling."
     },
-    "chip bag": {
-        bin: "Garbage",
-        info: "Check local rules for flexible packaging."
+    "glass jar": {
+        bin: "Recycling",
+        info: "Empty the jar and remove its lid."
+    },
+    "glass bottle": {
+        bin: "Recycling",
+        info: "Empty glass bottles before recycling."
+    },
+    "cardboard": {
+        bin: "Recycling",
+        info: "Flatten clean cardboard before recycling."
+    },
+    "cereal box": {
+        bin: "Recycling",
+        info: "Flatten the empty cardboard box."
+    },
+    "newspaper": {
+        bin: "Recycling",
+        info: "Keep newspaper clean and dry."
+    },
+    "magazine": {
+        bin: "Recycling",
+        info: "Magazines can go in paper recycling."
+    },
+    "envelope": {
+        bin: "Recycling",
+        info: "Paper envelopes can be recycled."
+    },
+    "plastic container": {
+        bin: "Recycling",
+        info: "Empty the container before recycling."
+    },
+    "yogurt container": {
+        bin: "Recycling",
+        info: "Empty the container before recycling."
     },
     "pizza box": {
+        bin: "Recycling",
+        info: "Pizza boxes are accepted in the 2026 Blue Box program."
+    },
+    "chip bag": {
+        bin: "Recycling",
+        info: "Chip bags are accepted in the 2026 Blue Box program."
+    },
+    "snack wrapper": {
+        bin: "Recycling",
+        info: "Check that the packaging is accepted under the Blue Box program."
+    },
+    "foam packaging": {
+        bin: "Recycling",
+        info: "Empty foam packaging before recycling."
+    },
+    "paper egg carton": {
+        bin: "Organics",
+        info: "Paper egg cartons are accepted in the Green Cart."
+    },
+
+    // GARBAGE
+    "diaper": {
         bin: "Garbage",
-        info: "Greasy or food-soiled pizza boxes may need to go in garbage. Check local rules."
+        info: "Place diapers in garbage."
+    },
+    "pet waste": {
+        bin: "Garbage",
+        info: "Pet waste belongs in garbage."
     },
     "broken ceramic": {
         bin: "Garbage",
-        info: "Wrap safely before disposal."
+        info: "Wrap broken ceramics safely before disposal."
+    },
+    "drinking glass": {
+        bin: "Garbage",
+        info: "Drinking glasses are not accepted in glass-container recycling."
+    },
+    "clothes hanger": {
+        bin: "Garbage",
+        info: "Household clothes hangers belong in garbage."
+    },
+    "furnace filter": {
+        bin: "Garbage",
+        info: "Used household furnace filters belong in garbage."
+    },
+    "vacuum bag": {
+        bin: "Garbage",
+        info: "Used vacuum bags belong in garbage."
+    },
+    "dryer sheet": {
+        bin: "Garbage",
+        info: "Used dryer sheets belong in garbage."
+    },
+    "sanitizing wipe": {
+        bin: "Garbage",
+        info: "Used sanitizing wipes belong in garbage."
+    },
+    "light bulb": {
+        bin: "Garbage",
+        info: "Regular light bulbs belong in garbage. Other bulb types may need special disposal."
     }
+
 };
 
 function findItem() {
