@@ -408,6 +408,17 @@ function findItem() {
                 <p>Try another everyday item.</p>
             </div>`;
     }
+}function saveProfile() {
+    const name = document.getElementById("username").value.trim();
+
+    if (name === "") {
+        document.getElementById("welcome").textContent = "Please enter a username!";
+        return;
+    }
+
+    document.getElementById("welcome").textContent = "Welcome, " + name + "!";
+    document.getElementById("profileMessage").textContent =
+        "You're ready to make a difference!";
 }
 </script>
 
