@@ -42,26 +42,29 @@
 
     <script>
           
+
+
+<script>
 const items = {
     "banana peel": {
         bin: "Organics",
-        info: "Place food scraps in your organics bin where accepted."
+        info: "Food scraps go in organics where accepted."
     },
     "apple": {
         bin: "Organics",
-        info: "Fruit scraps can go in organics where accepted."
+        info: "Fruit scraps go in organics where accepted."
     },
     "eggshells": {
         bin: "Organics",
-        info: "Eggshells can go in organics where accepted."
+        info: "Eggshells go in organics where accepted."
     },
     "coffee grounds": {
         bin: "Organics",
-        info: "Coffee grounds can go in organics where accepted."
+        info: "Coffee grounds go in organics where accepted."
     },
     "plastic bottle": {
         bin: "Recycling",
-        info: "Empty the bottle and check local recycling rules."
+        info: "Empty the bottle before recycling."
     },
     "cardboard": {
         bin: "Recycling",
@@ -85,16 +88,14 @@ const items = {
     },
     "pizza box": {
         bin: "Garbage",
-        info: "Food-soiled cardboard may not be accepted for recycling."
+        info: "Check local rules for food-soiled cardboard."
     },
     "broken ceramic": {
         bin: "Garbage",
         info: "Wrap safely before disposal."
     }
+};
 
-        };
-
-          
 function findItem() {
     let input = document.getElementById("itemInput").value.toLowerCase().trim();
 
@@ -113,7 +114,7 @@ function findItem() {
     if (items[input]) {
         result.innerHTML = `
             <div class="result-card">
-                <p class="eyebrow">YOUR DISPOSAL GUIDE</p>
+                <p>YOUR DISPOSAL GUIDE</p>
                 <h2>${items[input].bin}</h2>
                 <p>${items[input].info}</p>
             </div>`;
@@ -125,7 +126,7 @@ function findItem() {
             </div>`;
     }
 }
+</script>
 
-    </script>
 </body>
 </html>
