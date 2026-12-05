@@ -17,7 +17,6 @@ body {
 }
 
 header {
-  font-family: 'Outfit', sans-serif;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -56,6 +55,7 @@ nav a {
 }
 
 h1 {
+   font-family: 'Outfit', sans-serif;
     font-size: clamp(42px, 7vw, 68px);
     line-height: 1.08;
     margin: 22px 0;
