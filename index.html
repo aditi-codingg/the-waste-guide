@@ -8,8 +8,6 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css?v=3">
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
@@ -148,50 +146,20 @@
     <section id="profile">
         <p class="eyebrow">YOUR SPACE</p>
         <h2>My Sustainability Journey</h2>
-        <p>Sign in to track your progress and celebrate the little things.</p>
+        <p>Create your own profile and track your progress!</p>
 
-        <!-- LOGIN AND SIGNUP -->
-        <div class="profile-card" id="authPanel">
-
-            <h3 id="authHeading">Welcome to your profile!</h3>
-            <p id="authDescription">Create an account or log in to continue.</p>
-
-            <div id="signupFields">
-                <input
-                    id="signupUsername"
-                    type="text"
-                    placeholder="Choose a username"
-                >
-            </div>
-
-            <input
-                id="authEmail"
-                type="email"
-                placeholder="Email address"
-                autocomplete="email"
-            >
-
-            <input
-                id="authPassword"
-                type="password"
-                placeholder="Password"
-                autocomplete="current-password"
-            >
-
-            <button id="authButton" onclick="signUp()">Create Account</button>
-
-            <button id="switchAuth" class="text-button" onclick="switchMode()">
-                Already have an account? Log in
-            </button>
-
-            <p id="authMessage" role="status"></p>
-        </div>
-
-        <!-- LOGGED-IN PROFILE -->
-        <div class="profile-card" id="dashboard" hidden>
+        <div class="profile-card">
 
             <h3 id="welcome">Welcome!</h3>
-            <p id="profileEmail"></p>
+            <p>Make this space yours.</p>
+
+            <input
+                id="username"
+                type="text"
+                placeholder="Enter your username"
+            >
+
+            <button onclick="saveProfile()">Save Name</button>
 
             <div class="progress-area">
                 <p>YOUR PROGRESS</p>
@@ -233,7 +201,6 @@
                 </label>
             </div>
 
-            <button onclick="logOut()" class="logout-button">Log Out</button>
         </div>
     </section>
 
@@ -248,21 +215,6 @@
 <script>
 
 // ======================================
-// SUPABASE SETUP
-// ======================================
-
-// Replace these with your own Supabase project details.
-
-const SUPABASE_URL = "YOUR_PROJECT_URL";
-const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
-
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
-
-// ======================================
 // WASTE DATABASE
 // ======================================
 
@@ -274,107 +226,86 @@ const items = {
         bin: "Organics",
         info: "Leftover pizza belongs in your Green Cart."
     },
-
     "banana peel": {
         bin: "Organics",
         info: "Place in your Green Cart."
     },
-
     "apple": {
         bin: "Organics",
         info: "Fruit scraps belong in your Green Cart."
     },
-
     "apple core": {
         bin: "Organics",
         info: "Place fruit scraps in your Green Cart."
     },
-
     "orange peel": {
         bin: "Organics",
         info: "Place fruit peels in your Green Cart."
     },
-
     "potato peels": {
         bin: "Organics",
         info: "Food scraps belong in your Green Cart."
     },
-
     "eggshells": {
         bin: "Organics",
         info: "Eggshells are accepted in the Green Cart."
     },
-
     "coffee grounds": {
         bin: "Organics",
         info: "Place coffee grounds and filters in your Green Cart."
     },
-
     "tea bags": {
         bin: "Organics",
         info: "Tea bags are accepted in the Green Cart."
     },
-
     "bread": {
         bin: "Organics",
         info: "Bread and baked goods belong in the Green Cart."
     },
-
     "rice": {
         bin: "Organics",
         info: "Leftover rice belongs in the Green Cart."
     },
-
     "pasta": {
         bin: "Organics",
         info: "Leftover pasta belongs in the Green Cart."
     },
-
     "meat": {
         bin: "Organics",
         info: "Meat scraps are accepted in the Green Cart."
     },
-
     "bones": {
         bin: "Organics",
         info: "Food bones are accepted in the Green Cart."
     },
-
     "paper towels": {
         bin: "Organics",
         info: "Used paper towels can go in the Green Cart."
     },
-
     "paper towel": {
         bin: "Organics",
         info: "Used paper towels belong in your Green Cart."
     },
-
     "tissue": {
         bin: "Organics",
         info: "Used tissues belong in the Green Cart."
     },
-
     "tissue paper": {
         bin: "Organics",
         info: "Used facial tissues belong in the Green Cart."
     },
-
     "napkin": {
         bin: "Organics",
         info: "Used paper napkins belong in the Green Cart."
     },
-
     "houseplant": {
         bin: "Organics",
         info: "Houseplants are accepted in the Green Cart."
     },
-
     "paper egg carton": {
         bin: "Organics",
         info: "Paper egg cartons are accepted in the Green Cart."
     },
-
 
     // RECYCLING
 
@@ -382,147 +313,118 @@ const items = {
         bin: "Recycling",
         info: "Clean paper belongs in paper recycling."
     },
-
     "printer paper": {
         bin: "Recycling",
         info: "Clean, dry printer paper can go in recycling."
     },
-
     "office paper": {
         bin: "Recycling",
         info: "Clean office paper belongs in recycling."
     },
-
     "notebook paper": {
         bin: "Recycling",
         info: "Recycle loose notebook paper."
     },
-
     "loose paper": {
         bin: "Recycling",
         info: "Clean, dry loose paper belongs in recycling."
     },
-
     "junk mail": {
         bin: "Recycling",
         info: "Paper mail and flyers can go in recycling."
     },
-
     "flyer": {
         bin: "Recycling",
         info: "Clean paper flyers belong in recycling."
     },
-
     "paper bag": {
         bin: "Recycling",
         info: "Clean, dry paper bags can be recycled."
     },
-
     "shredded paper": {
         bin: "Recycling",
         info: "Place shredded paper in a clear, tied plastic bag."
     },
-
     "magazines": {
         bin: "Recycling",
         info: "Magazines can go in paper recycling."
     },
-
     "magazine": {
         bin: "Recycling",
         info: "Magazines can go in paper recycling."
     },
-
     "newspaper": {
         bin: "Recycling",
         info: "Keep newspaper clean and dry."
     },
-
     "envelope": {
         bin: "Recycling",
         info: "Paper envelopes can be recycled."
     },
-
     "plastic bottle": {
         bin: "Recycling",
         info: "Empty the bottle before recycling."
     },
-
     "water bottle": {
         bin: "Recycling",
         info: "Empty the plastic bottle before recycling."
     },
-
     "milk carton": {
         bin: "Recycling",
         info: "Empty the carton before recycling."
     },
-
     "juice carton": {
         bin: "Recycling",
         info: "Empty the carton before recycling."
     },
-
     "aluminum can": {
         bin: "Recycling",
         info: "Empty the can before recycling."
     },
-
     "tin can": {
         bin: "Recycling",
         info: "Empty metal food cans before recycling."
     },
-
     "glass jar": {
         bin: "Recycling",
         info: "Empty the jar and remove its lid."
     },
-
     "glass bottle": {
         bin: "Recycling",
         info: "Empty glass bottles before recycling."
     },
-
     "cardboard": {
         bin: "Recycling",
         info: "Flatten clean cardboard before recycling."
     },
-
     "cereal box": {
         bin: "Recycling",
         info: "Flatten the empty cardboard box."
     },
-
     "plastic container": {
         bin: "Recycling",
         info: "Empty the container before recycling."
     },
-
     "yogurt container": {
         bin: "Recycling",
         info: "Empty the container before recycling."
     },
-
     "pizza box": {
         bin: "Recycling",
         info: "Check local recycling guidance for pizza boxes."
     },
-
     "chip bag": {
         bin: "Recycling",
         info: "Check local recycling guidance for chip bags."
     },
-
     "snack wrapper": {
         bin: "Recycling",
         info: "Check local recycling guidance for snack wrappers."
     },
-
     "foam packaging": {
         bin: "Recycling",
         info: "Check local recycling guidance for foam packaging."
     },
-
 
     // GARBAGE
 
@@ -530,52 +432,42 @@ const items = {
         bin: "Garbage",
         info: "Place diapers in garbage."
     },
-
     "pet waste": {
         bin: "Garbage",
         info: "Pet waste belongs in garbage."
     },
-
     "broken ceramic": {
         bin: "Garbage",
         info: "Wrap broken ceramics safely before disposal."
     },
-
     "drinking glass": {
         bin: "Garbage",
         info: "Drinking glasses are not accepted in glass-container recycling."
     },
-
     "clothes hanger": {
         bin: "Garbage",
         info: "Household clothes hangers belong in garbage."
     },
-
     "furnace filter": {
         bin: "Garbage",
         info: "Used household furnace filters belong in garbage."
     },
-
     "vacuum bag": {
         bin: "Garbage",
         info: "Used vacuum bags belong in garbage."
     },
-
     "dryer sheet": {
         bin: "Garbage",
         info: "Used dryer sheets belong in garbage."
     },
-
     "sanitizing wipe": {
         bin: "Garbage",
         info: "Used sanitizing wipes belong in garbage."
     },
-
     "light bulb": {
         bin: "Garbage",
         info: "Regular light bulbs belong in garbage. Other bulb types may need special disposal."
     },
-
 
     // SPECIAL DISPOSAL
 
@@ -583,7 +475,6 @@ const items = {
         bin: "Special battery drop-off",
         info: "Take household batteries to an approved battery collection point."
     },
-
     "batteries": {
         bin: "Special battery drop-off",
         info: "Take household batteries to an approved battery collection point."
@@ -635,164 +526,46 @@ function findItem() {
 
 
 // ======================================
-// SIGN UP / LOGIN
+// PROFILE
 // ======================================
 
-let authMode = "signup";
+// SAVE USERNAME
 
-function switchMode() {
+function saveProfile() {
 
-    authMode = authMode === "signup" ? "login" : "signup";
+    const username = document.getElementById("username").value.trim();
 
-    document.getElementById("authHeading").textContent =
-        authMode === "signup" ? "Create your account" : "Welcome back!";
-
-    document.getElementById("authDescription").textContent =
-        authMode === "signup"
-            ? "Join the Waste Guide community."
-            : "Log in to continue your sustainability journey.";
-
-    document.getElementById("signupFields").hidden =
-        authMode === "login";
-
-    document.getElementById("authButton").textContent =
-        authMode === "signup" ? "Create Account" : "Log In";
-
-    document.getElementById("switchAuth").textContent =
-        authMode === "signup"
-            ? "Already have an account? Log in"
-            : "New here? Create an account";
-
-    document.getElementById("authMessage").textContent = "";
-}
-
-
-async function signUp() {
-
-    if (SUPABASE_URL === "YOUR_PROJECT_URL" ||
-        SUPABASE_KEY === "YOUR_PUBLISHABLE_KEY") {
-
+    if (username === "") {
+        alert("Please enter a username!");
         return;
     }
 
-    const email = document.getElementById("authEmail").value.trim();
-    const password = document.getElementById("authPassword").value;
-    const username = document.getElementById("signupUsername").value.trim();
-
-    if (!email || !password || !username) {
-        showAuthMessage("Please fill in all the fields.");
-        return;
-    }
-
-    if (password.length < 8) {
-        showAuthMessage("Your password must be at least 8 characters.");
-        return;
-    }
-
-    const { data, error } = await supabaseClient.auth.signUp({
-        email: email,
-        password: password,
-        options: {
-            data: {
-                username: username
-            }
-        }
-    });
-
-    if (error) {
-        showAuthMessage(error.message);
-        return;
-    }
-
-    if (data.session) {
-        showAuthMessage("Account created!");
-        showDashboard(data.user);
-    } else {
-        showAuthMessage("Account created! Check your email to confirm it, then log in.");
-    }
-}
-
-
-async function logIn() {
-
-    if (SUPABASE_URL === "YOUR_PROJECT_URL" ||
-        SUPABASE_KEY === "YOUR_PUBLISHABLE_KEY") {
-
-        showAuthMessage("Add your Supabase Project URL and Publishable Key first.");
-        return;
-    }
-
-    const email = document.getElementById("authEmail").value.trim();
-    const password = document.getElementById("authPassword").value;
-
-    if (!email || !password) {
-        showAuthMessage("Enter your email and password.");
-        return;
-    }
-
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-        email: email,
-        password: password
-    });
-
-    if (error) {
-        showAuthMessage(error.message);
-        return;
-    }
-
-    showDashboard(data.user);
-}
-
-
-function showAuthMessage(message) {
-    document.getElementById("authMessage").textContent = message;
-}
-
-
-async function logOut() {
-
-    const { error } = await supabaseClient.auth.signOut();
-
-    if (error) {
-        showAuthMessage(error.message);
-        return;
-    }
-
-    document.getElementById("dashboard").hidden = true;
-    document.getElementById("authPanel").hidden = false;
-}
-
-
-// ======================================
-// PROFILE AND GOALS
-// ======================================
-
-let currentUserId = null;
-
-function showDashboard(user) {
-
-    currentUserId = user.id;
-
-    const username =
-        user.user_metadata?.username || user.email;
+    localStorage.setItem("wasteGuideUsername", username);
 
     document.getElementById("welcome").textContent =
-        "Welcome back, " + username + "!";
+        "Welcome, " + username + "!";
 
-    document.getElementById("profileEmail").textContent =
-        user.email;
-
-    document.getElementById("authPanel").hidden = true;
-    document.getElementById("dashboard").hidden = false;
-
-    loadGoals();
 }
 
 
-function getGoalStorageKey(index) {
-    return "wasteGuideGoal_" + currentUserId + "_" + index;
+// LOAD SAVED USERNAME
+
+function loadProfile() {
+
+    const savedName = localStorage.getItem("wasteGuideUsername");
+
+    if (savedName) {
+        document.getElementById("username").value = savedName;
+        document.getElementById("welcome").textContent =
+            "Welcome, " + savedName + "!";
+    }
+
 }
 
+
+// ======================================
+// SUSTAINABILITY GOALS
+// ======================================
 
 function loadGoals() {
 
@@ -801,23 +574,27 @@ function loadGoals() {
     goals.forEach((goal, index) => {
 
         goal.checked =
-            localStorage.getItem(getGoalStorageKey(index)) === "true";
+            localStorage.getItem("wasteGuideGoal_" + index) === "true";
 
-        goal.onchange = () => {
+        goal.addEventListener("change", () => {
 
             localStorage.setItem(
-                getGoalStorageKey(index),
+                "wasteGuideGoal_" + index,
                 goal.checked
             );
 
             updateProgress();
-        };
+
+        });
 
     });
 
     updateProgress();
+
 }
 
+
+// UPDATE PROGRESS
 
 function updateProgress() {
 
@@ -842,42 +619,10 @@ function updateProgress() {
 }
 
 
-// ======================================
-// CHECK EXISTING LOGIN SESSION
-// ======================================
+// LOAD EVERYTHING
 
-async function checkLogin() {
-
-    if (SUPABASE_URL === "YOUR_PROJECT_URL" ||
-        SUPABASE_KEY === "YOUR_PUBLISHABLE_KEY") {
-        return;
-    }
-
-    const { data, error } = await supabaseClient.auth.getSession();
-
-    if (error) {
-        showAuthMessage(error.message);
-        return;
-    }
-
-    if (data.session) {
-        showDashboard(data.session.user);
-    }
-}
-
-if (authMode === "signup") {
-    document.getElementById("signupFields").hidden = false;
-}
-
-document.getElementById("authButton").addEventListener("click", () => {
-    if (authMode === "signup") {
-        signUp();
-    } else {
-        logIn();
-    }
-});
-
-checkLogin();
+loadProfile();
+loadGoals();
 
 </script>
 
