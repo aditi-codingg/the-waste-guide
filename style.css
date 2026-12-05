@@ -224,3 +224,10 @@ footer {
         padding-top: 70px;
     }
 }
+body {
+    font-family: 'DM Sans', sans-serif;
+}
+
+h1, h2, h3, button {
+    font-family: 'Outfit', sans-serif;
+}
