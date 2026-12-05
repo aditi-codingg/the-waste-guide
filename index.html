@@ -43,28 +43,31 @@
     <script>
           
 
-
 <script>
 const items = {
     "banana peel": {
         bin: "Organics",
-        info: "Food scraps go in organics where accepted."
+        info: "Place food scraps in your organics bin where accepted."
     },
     "apple": {
         bin: "Organics",
-        info: "Fruit scraps go in organics where accepted."
+        info: "Fruit scraps can go in organics where accepted."
     },
     "eggshells": {
         bin: "Organics",
-        info: "Eggshells go in organics where accepted."
+        info: "Eggshells can go in organics where accepted."
     },
     "coffee grounds": {
         bin: "Organics",
-        info: "Coffee grounds go in organics where accepted."
+        info: "Coffee grounds can go in organics where accepted."
+    },
+    "pizza": {
+        bin: "Organics",
+        info: "Leftover pizza and food scraps can go in organics where accepted."
     },
     "plastic bottle": {
         bin: "Recycling",
-        info: "Empty the bottle before recycling."
+        info: "Empty the bottle and check local recycling rules."
     },
     "cardboard": {
         bin: "Recycling",
@@ -88,7 +91,7 @@ const items = {
     },
     "pizza box": {
         bin: "Garbage",
-        info: "Check local rules for food-soiled cardboard."
+        info: "Greasy or food-soiled pizza boxes may need to go in garbage. Check local rules."
     },
     "broken ceramic": {
         bin: "Garbage",
@@ -100,7 +103,6 @@ function findItem() {
     let input = document.getElementById("itemInput").value.toLowerCase().trim();
 
     const aliases = {
-        "pizza": "pizza box",
         "bottle": "plastic bottle",
         "banana": "banana peel",
         "apple core": "apple",
@@ -114,7 +116,7 @@ function findItem() {
     if (items[input]) {
         result.innerHTML = `
             <div class="result-card">
-                <p>YOUR DISPOSAL GUIDE</p>
+                <p class="eyebrow">YOUR DISPOSAL GUIDE</p>
                 <h2>${items[input].bin}</h2>
                 <p>${items[input].info}</p>
             </div>`;
@@ -124,6 +126,7 @@ function findItem() {
                 <h2>Item not found</h2>
                 <p>Try another everyday item.</p>
             </div>`;
+    }
 }
 </script>
 
