@@ -361,6 +361,54 @@ footer {
         text-align: center;
     }
 }
+/* FIX PAGE WIDTH AND ALIGNMENT */
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+#pollution,
+#profile {
+    width: 100%;
+    padding: 75px 8%;
+    text-align: center;
+}
+
+#pollution .cards {
+    width: 100%;
+    max-width: 1100px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    min-width: 0;
+}
+
+#profile .result-card {
+    width: 100%;
+    max-width: 450px;
+    margin: 30px auto;
+}
+
+#profile input {
+    width: 100%;
+    margin: 15px 0;
+}
+
+#profile button {
+    width: 100%;
+}
+
+@media (max-width: 700px) {
+    #pollution .cards {
+        grid-template-columns: 1fr;
+    }
+}
 #pollution .cards {
     text-align: left;
 }
