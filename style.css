@@ -223,11 +223,16 @@ footer {
     #search {
         padding-top: 70px;
     }
-}
-body {
-    font-family: 'DM Sans', sans-serif;
+#about {
+    text-align: center;
+    padding: 80px 20px;
 }
 
-h1, h2, h3, button {
-    font-family: 'Outfit', sans-serif;
+#about h2 {
+    margin-bottom: 15px;
+}
+
+#about p {
+    max-width: 550px;
+    margin: 0 auto;
 }
