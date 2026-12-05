@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,589 +8,879 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css?v=3">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
 
-    <!-- HEADER -->
-    <header>
-        <a href="#home" class="logo">the waste guide.</a>
+<header>
+    <a href="#home" class="logo">the waste guide.</a>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#search">Waste Guide</a>
+        <a href="#pollution">Pollution</a>
+        <a href="#actions">Take Action</a>
+        <a href="#profile">My Profile</a>
+    </nav>
+</header>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#search">Waste Guide</a>
-            <a href="#pollution">Pollution</a>
-            <a href="#actions">Take Action</a>
-            <a href="#profile">My Profile</a>
-        </nav>
-    </header>
+<main>
 
-    <main>
+    <!-- HOMEPAGE -->
+    <section id="home">
+        <div class="home-content">
+            <p class="eyebrow">A GREENER FUTURE STARTS HERE</p>
+            <h1>Small changes.<br>Cleaner communities.</h1>
 
-        <!-- HOMEPAGE -->
-        <section id="home">
-            <div class="home-content">
-                <p class="eyebrow">A GREENER FUTURE STARTS HERE</p>
-
-                <h1>Small changes.<br>Cleaner communities.</h1>
-
-                <p class="home-description">
-                    Discover how everyday choices can make a difference.
-                    Learn about waste, explore environmental issues,
-                    and take steps towards a more sustainable future.
-                </p>
-
-                <div class="home-buttons">
-                    <a href="#search" class="primary-btn">Find where it goes</a>
-                    <a href="#pollution" class="secondary-btn">Explore sustainability</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- EXPLORE THE GUIDE -->
-        <section id="explore">
-            <p class="eyebrow">EXPLORE THE GUIDE</p>
-            <h2>Where would you like to start?</h2>
-
-            <div class="cards">
-
-                <div class="card">
-                    <span>♻️</span>
-                    <h3>Waste Sorting</h3>
-                    <p>Find out how to properly dispose of everyday items.</p>
-                    <a href="#search">Explore waste guide →</a>
-                </div>
-
-                <div class="card">
-                    <span>🌎</span>
-                    <h3>Environmental Issues</h3>
-                    <p>Understand pollution and its impact on our planet.</p>
-                    <a href="#pollution">Learn about pollution →</a>
-                </div>
-
-                <div class="card">
-                    <span>🌱</span>
-                    <h3>Take Action</h3>
-                    <p>Discover simple ways to make your community greener.</p>
-                    <a href="#actions">Make a difference →</a>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- WASTE GUIDE SEARCH -->
-        <section id="search">
-            <p class="eyebrow">WASTE SORTING MADE SIMPLE</p>
-
-            <h2>Not sure where it goes?</h2>
-
-            <p>Search an everyday item to find the right disposal method.</p>
-
-            <div class="search-box">
-                <input
-                    id="itemInput"
-                    type="text"
-                    placeholder="Search an item..."
-                    onkeydown="if(event.key === 'Enter') findItem()"
-                >
-                <button onclick="findItem()">Search</button>
-            </div>
-
-            <div id="result"></div>
-        </section>
-
-        <!-- ABOUT -->
-        <section id="about">
-            <h2>Dispose better.</h2>
-            <p>Making the right disposal choice starts with knowing where things go.</p>
-        </section>
-
-        <!-- POLLUTION -->
-        <section id="pollution">
-            <p class="eyebrow">UNDERSTANDING OUR PLANET</p>
-
-            <h2>Pollution affects us all.</h2>
-
-            <p class="section-description">
-                Learn about the different types of pollution and how they affect our environment.
+            <p class="home-description">
+                Discover how everyday choices can make a difference.
+                Learn about waste, explore environmental issues,
+                and take steps towards a more sustainable future.
             </p>
 
-            <div class="cards">
-
-                <div class="card">
-                    <span>🌫️</span>
-                    <h3>Air Pollution</h3>
-                    <p>Caused by vehicle emissions, factories and burning fossil fuels.</p>
-                </div>
-
-                <div class="card">
-                    <span>🌊</span>
-                    <h3>Water Pollution</h3>
-                    <p>Waste, chemicals and plastics can contaminate our water.</p>
-                </div>
-
-                <div class="card">
-                    <span>🌱</span>
-                    <h3>Land Pollution</h3>
-                    <p>Litter and improper waste disposal can damage ecosystems.</p>
-                </div>
-
+            <div class="home-buttons">
+                <a href="#search" class="primary-btn">Find where it goes</a>
+                <a href="#pollution" class="secondary-btn">Explore sustainability</a>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- TAKE ACTION -->
-        <section id="actions">
-            <p class="eyebrow">MAKE A DIFFERENCE</p>
+    <!-- EXPLORE -->
+    <section id="explore">
+        <p class="eyebrow">EXPLORE THE GUIDE</p>
+        <h2>Where would you like to start?</h2>
 
-            <h2>Small actions matter.</h2>
-
-            <ul>
-                <li>Reduce single-use plastics.</li>
-                <li>Recycle materials correctly.</li>
-                <li>Use reusable water bottles.</li>
-                <li>Keep local parks and streets clean.</li>
-                <li>Conserve water and electricity.</li>
-            </ul>
-        </section>
-
-        <!-- PROFILE -->
-        <section id="profile">
-          <section id="profile">
-    <p class="eyebrow">YOUR SPACE</p>
-    <h2>My Sustainability Journey</h2>
-    <p>Track your progress and celebrate the little things.</p>
-
-    <div class="profile-card">
-
-        <h3 id="welcome">Welcome!</h3>
-
-        <input id="username" type="text"
-            placeholder="Enter your username">
-
-        <button onclick="saveProfile()">Save Name</button>
-
-        <div class="progress-area">
-            <p>YOUR PROGRESS</p>
-            <h2 id="progressCount">0 / 5</h2>
-
-            <div class="progress-bar">
-                <div id="progressFill"></div>
+        <div class="cards">
+            <div class="card">
+                <span>♻️</span>
+                <h3>Waste Sorting</h3>
+                <p>Find out how to properly dispose of everyday items.</p>
+                <a href="#search">Explore waste guide →</a>
             </div>
 
-            <p id="progressMessage">Your journey starts here!</p>
+            <div class="card">
+                <span>🌎</span>
+                <h3>Environmental Issues</h3>
+                <p>Understand pollution and its impact on our planet.</p>
+                <a href="#pollution">Learn about pollution →</a>
+            </div>
+
+            <div class="card">
+                <span>🌱</span>
+                <h3>Take Action</h3>
+                <p>Discover simple ways to make your community greener.</p>
+                <a href="#actions">Make a difference →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WASTE SEARCH -->
+    <section id="search">
+        <p class="eyebrow">WASTE SORTING MADE SIMPLE</p>
+        <h2>Not sure where it goes?</h2>
+        <p>Search an everyday item to find the right disposal method.</p>
+
+        <div class="search-box">
+            <input
+                id="itemInput"
+                type="text"
+                placeholder="Search an item..."
+                onkeydown="if(event.key === 'Enter') findItem()"
+            >
+            <button onclick="findItem()">Search</button>
         </div>
 
-        <div class="goals">
-            <h3>My Sustainability Goals</h3>
+        <div id="result"></div>
+    </section>
 
-            <label><input type="checkbox" class="goal"> Use a reusable water bottle</label>
-            <label><input type="checkbox" class="goal"> Recycle correctly</label>
-            <label><input type="checkbox" class="goal"> Avoid single-use plastics</label>
-            <label><input type="checkbox" class="goal"> Help keep my community clean</label>
-            <label><input type="checkbox" class="goal"> Save water and electricity</label>
+    <!-- ABOUT -->
+    <section id="about">
+        <h2>Dispose better.</h2>
+        <p>Making the right disposal choice starts with knowing where things go.</p>
+    </section>
+
+    <!-- POLLUTION -->
+    <section id="pollution">
+        <p class="eyebrow">UNDERSTANDING OUR PLANET</p>
+        <h2>Pollution affects us all.</h2>
+
+        <p class="section-description">
+            Learn about the different types of pollution and how they affect our environment.
+        </p>
+
+        <div class="cards">
+            <div class="card">
+                <span>🌫️</span>
+                <h3>Air Pollution</h3>
+                <p>Caused by vehicle emissions, factories and burning fossil fuels.</p>
+            </div>
+
+            <div class="card">
+                <span>🌊</span>
+                <h3>Water Pollution</h3>
+                <p>Waste, chemicals and plastics can contaminate our water.</p>
+            </div>
+
+            <div class="card">
+                <span>🌱</span>
+                <h3>Land Pollution</h3>
+                <p>Litter and improper waste disposal can damage ecosystems.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAKE ACTION -->
+    <section id="actions">
+        <p class="eyebrow">MAKE A DIFFERENCE</p>
+        <h2>Small actions matter.</h2>
+
+        <ul>
+            <li>Reduce single-use plastics.</li>
+            <li>Recycle materials correctly.</li>
+            <li>Use reusable water bottles.</li>
+            <li>Keep local parks and streets clean.</li>
+            <li>Conserve water and electricity.</li>
+        </ul>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile">
+        <p class="eyebrow">YOUR SPACE</p>
+        <h2>My Sustainability Journey</h2>
+        <p>Sign in to track your progress and celebrate the little things.</p>
+
+        <!-- LOGIN AND SIGNUP -->
+        <div class="profile-card" id="authPanel">
+
+            <h3 id="authHeading">Welcome to your profile!</h3>
+            <p id="authDescription">Create an account or log in to continue.</p>
+
+            <div id="signupFields">
+                <input
+                    id="signupUsername"
+                    type="text"
+                    placeholder="Choose a username"
+                >
+            </div>
+
+            <input
+                id="authEmail"
+                type="email"
+                placeholder="Email address"
+                autocomplete="email"
+            >
+
+            <input
+                id="authPassword"
+                type="password"
+                placeholder="Password"
+                autocomplete="current-password"
+            >
+
+            <button id="authButton" onclick="signUp()">Create Account</button>
+
+            <button id="switchAuth" class="text-button" onclick="switchMode()">
+                Already have an account? Log in
+            </button>
+
+            <p id="authMessage" role="status"></p>
         </div>
 
-    </div>
-</section>
-
-    <!-- FOOTER -->
-    <footer>
-        <h3>the waste guide.</h3>
-        <p>Know what goes where.</p>
-    </footer>
-
-
-    <!-- WASTE DATABASE AND FUNCTIONS -->
-    <script>
-
-        const items = {
-
-            // ORGANICS
-
-            "pizza": {
-                bin: "Organics",
-                info: "Leftover pizza belongs in your Green Cart."
-            },
-
-            "banana peel": {
-                bin: "Organics",
-                info: "Place in your Green Cart."
-            },
-
-            "apple": {
-                bin: "Organics",
-                info: "Fruit scraps belong in your Green Cart."
-            },
-
-            "apple core": {
-                bin: "Organics",
-                info: "Place fruit scraps in your Green Cart."
-            },
-
-            "orange peel": {
-                bin: "Organics",
-                info: "Place fruit peels in your Green Cart."
-            },
-
-            "potato peels": {
-                bin: "Organics",
-                info: "Food scraps belong in your Green Cart."
-            },
-
-            "eggshells": {
-                bin: "Organics",
-                info: "Eggshells are accepted in the Green Cart."
-            },
-
-            "coffee grounds": {
-                bin: "Organics",
-                info: "Place coffee grounds and filters in your Green Cart."
-            },
-
-            "tea bags": {
-                bin: "Organics",
-                info: "Tea bags are accepted in the Green Cart."
-            },
-
-            "bread": {
-                bin: "Organics",
-                info: "Bread and baked goods belong in the Green Cart."
-            },
-
-            "rice": {
-                bin: "Organics",
-                info: "Leftover rice belongs in the Green Cart."
-            },
-
-            "pasta": {
-                bin: "Organics",
-                info: "Leftover pasta belongs in the Green Cart."
-            },
-
-            "meat": {
-                bin: "Organics",
-                info: "Meat scraps are accepted in the Green Cart."
-            },
-
-            "bones": {
-                bin: "Organics",
-                info: "Food bones are accepted in the Green Cart."
-            },
-
-            "paper towels": {
-                bin: "Organics",
-                info: "Used paper towels can go in the Green Cart."
-            },
-
-            "paper towel": {
-                bin: "Organics",
-                info: "Used paper towels belong in your Green Cart."
-            },
-
-            "tissue": {
-                bin: "Organics",
-                info: "Used tissues belong in the Green Cart."
-            },
-
-            "tissue paper": {
-                bin: "Organics",
-                info: "Used facial tissues belong in the Green Cart."
-            },
-
-            "napkin": {
-                bin: "Organics",
-                info: "Used paper napkins belong in the Green Cart."
-            },
-
-            "houseplant": {
-                bin: "Organics",
-                info: "Houseplants are accepted in the Green Cart."
-            },
-
-            "paper egg carton": {
-                bin: "Organics",
-                info: "Paper egg cartons are accepted in the Green Cart."
-            },
-
-
-            // RECYCLING
-
-            "paper": {
-                bin: "Recycling",
-                info: "Clean paper belongs in paper recycling."
-            },
-
-            "printer paper": {
-                bin: "Recycling",
-                info: "Clean, dry printer paper can go in recycling."
-            },
-
-            "office paper": {
-                bin: "Recycling",
-                info: "Clean office paper belongs in recycling."
-            },
-
-            "notebook paper": {
-                bin: "Recycling",
-                info: "Recycle loose notebook paper."
-            },
-
-            "loose paper": {
-                bin: "Recycling",
-                info: "Clean, dry loose paper belongs in recycling."
-            },
-
-            "junk mail": {
-                bin: "Recycling",
-                info: "Paper mail and flyers can go in recycling."
-            },
-
-            "flyer": {
-                bin: "Recycling",
-                info: "Clean paper flyers belong in recycling."
-            },
-
-            "paper bag": {
-                bin: "Recycling",
-                info: "Clean, dry paper bags can be recycled."
-            },
-
-            "shredded paper": {
-                bin: "Recycling",
-                info: "Place shredded paper in a clear, tied plastic bag."
-            },
-
-            "magazines": {
-                bin: "Recycling",
-                info: "Magazines can go in paper recycling."
-            },
-
-            "magazine": {
-                bin: "Recycling",
-                info: "Magazines can go in paper recycling."
-            },
-
-            "newspaper": {
-                bin: "Recycling",
-                info: "Keep newspaper clean and dry."
-            },
-
-            "envelope": {
-                bin: "Recycling",
-                info: "Paper envelopes can be recycled."
-            },
-
-            "plastic bottle": {
-                bin: "Recycling",
-                info: "Empty the bottle before recycling."
-            },
-
-            "water bottle": {
-                bin: "Recycling",
-                info: "Empty the plastic bottle before recycling."
-            },
-
-            "milk carton": {
-                bin: "Recycling",
-                info: "Empty the carton before recycling."
-            },
-
-            "juice carton": {
-                bin: "Recycling",
-                info: "Empty the carton before recycling."
-            },
-
-            "aluminum can": {
-                bin: "Recycling",
-                info: "Empty the can before recycling."
-            },
-
-            "tin can": {
-                bin: "Recycling",
-                info: "Empty metal food cans before recycling."
-            },
-
-            "glass jar": {
-                bin: "Recycling",
-                info: "Empty the jar and remove its lid."
-            },
-
-            "glass bottle": {
-                bin: "Recycling",
-                info: "Empty glass bottles before recycling."
-            },
-
-            "cardboard": {
-                bin: "Recycling",
-                info: "Flatten clean cardboard before recycling."
-            },
-
-            "cereal box": {
-                bin: "Recycling",
-                info: "Flatten the empty cardboard box."
-            },
-
-            "plastic container": {
-                bin: "Recycling",
-                info: "Empty the container before recycling."
-            },
-
-            "yogurt container": {
-                bin: "Recycling",
-                info: "Empty the container before recycling."
-            },
-
-            "pizza box": {
-                bin: "Recycling",
-                info: "Pizza boxes are accepted in the 2026 Blue Box program."
-            },
-
-            "chip bag": {
-                bin: "Recycling",
-                info: "Chip bags are accepted in the 2026 Blue Box program."
-            },
-
-            "snack wrapper": {
-                bin: "Recycling",
-                info: "Check that the packaging is accepted under the Blue Box program."
-            },
-
-            "foam packaging": {
-                bin: "Recycling",
-                info: "Empty foam packaging before recycling."
-            },
-
-
-            // GARBAGE
-
-            "diaper": {
-                bin: "Garbage",
-                info: "Place diapers in garbage."
-            },
-
-            "pet waste": {
-                bin: "Garbage",
-                info: "Pet waste belongs in garbage."
-            },
-
-            "broken ceramic": {
-                bin: "Garbage",
-                info: "Wrap broken ceramics safely before disposal."
-            },
-
-            "drinking glass": {
-                bin: "Garbage",
-                info: "Drinking glasses are not accepted in glass-container recycling."
-            },
-
-            "clothes hanger": {
-                bin: "Garbage",
-                info: "Household clothes hangers belong in garbage."
-            },
-
-            "furnace filter": {
-                bin: "Garbage",
-                info: "Used household furnace filters belong in garbage."
-            },
-
-            "vacuum bag": {
-                bin: "Garbage",
-                info: "Used vacuum bags belong in garbage."
-            },
-
-            "dryer sheet": {
-                bin: "Garbage",
-                info: "Used dryer sheets belong in garbage."
-            },
-
-            "sanitizing wipe": {
-                bin: "Garbage",
-                info: "Used sanitizing wipes belong in garbage."
-            },
-
-            "light bulb": {
-                bin: "Garbage",
-                info: "Regular light bulbs belong in garbage. Other bulb types may need special disposal."
-            },
-
-
-            // SPECIAL DISPOSAL
-
-            "battery": {
-                bin: "Special battery drop-off",
-                info: "Take household batteries to an approved battery collection point."
-            },
-
-            "batteries": {
-                bin: "Special battery drop-off",
-                info: "Take household batteries to an approved battery collection point."
+        <!-- LOGGED-IN PROFILE -->
+        <div class="profile-card" id="dashboard" hidden>
+
+            <h3 id="welcome">Welcome!</h3>
+            <p id="profileEmail"></p>
+
+            <div class="progress-area">
+                <p>YOUR PROGRESS</p>
+                <h2 id="progressCount">0 / 5</h2>
+
+                <div class="progress-bar">
+                    <div id="progressFill"></div>
+                </div>
+
+                <p id="progressMessage">Your journey starts here!</p>
+            </div>
+
+            <div class="goals">
+                <h3>My Sustainability Goals</h3>
+
+                <label>
+                    <input type="checkbox" class="goal">
+                    Use a reusable water bottle
+                </label>
+
+                <label>
+                    <input type="checkbox" class="goal">
+                    Recycle correctly
+                </label>
+
+                <label>
+                    <input type="checkbox" class="goal">
+                    Avoid single-use plastics
+                </label>
+
+                <label>
+                    <input type="checkbox" class="goal">
+                    Help keep my community clean
+                </label>
+
+                <label>
+                    <input type="checkbox" class="goal">
+                    Save water and electricity
+                </label>
+            </div>
+
+            <button onclick="logOut()" class="logout-button">Log Out</button>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <h3>the waste guide.</h3>
+    <p>Know what goes where.</p>
+</footer>
+
+
+<script>
+
+// ======================================
+// SUPABASE SETUP
+// ======================================
+
+// Replace these with your own Supabase project details.
+
+const SUPABASE_URL = "YOUR_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+
+// ======================================
+// WASTE DATABASE
+// ======================================
+
+const items = {
+
+    // ORGANICS
+
+    "pizza": {
+        bin: "Organics",
+        info: "Leftover pizza belongs in your Green Cart."
+    },
+
+    "banana peel": {
+        bin: "Organics",
+        info: "Place in your Green Cart."
+    },
+
+    "apple": {
+        bin: "Organics",
+        info: "Fruit scraps belong in your Green Cart."
+    },
+
+    "apple core": {
+        bin: "Organics",
+        info: "Place fruit scraps in your Green Cart."
+    },
+
+    "orange peel": {
+        bin: "Organics",
+        info: "Place fruit peels in your Green Cart."
+    },
+
+    "potato peels": {
+        bin: "Organics",
+        info: "Food scraps belong in your Green Cart."
+    },
+
+    "eggshells": {
+        bin: "Organics",
+        info: "Eggshells are accepted in the Green Cart."
+    },
+
+    "coffee grounds": {
+        bin: "Organics",
+        info: "Place coffee grounds and filters in your Green Cart."
+    },
+
+    "tea bags": {
+        bin: "Organics",
+        info: "Tea bags are accepted in the Green Cart."
+    },
+
+    "bread": {
+        bin: "Organics",
+        info: "Bread and baked goods belong in the Green Cart."
+    },
+
+    "rice": {
+        bin: "Organics",
+        info: "Leftover rice belongs in the Green Cart."
+    },
+
+    "pasta": {
+        bin: "Organics",
+        info: "Leftover pasta belongs in the Green Cart."
+    },
+
+    "meat": {
+        bin: "Organics",
+        info: "Meat scraps are accepted in the Green Cart."
+    },
+
+    "bones": {
+        bin: "Organics",
+        info: "Food bones are accepted in the Green Cart."
+    },
+
+    "paper towels": {
+        bin: "Organics",
+        info: "Used paper towels can go in the Green Cart."
+    },
+
+    "paper towel": {
+        bin: "Organics",
+        info: "Used paper towels belong in your Green Cart."
+    },
+
+    "tissue": {
+        bin: "Organics",
+        info: "Used tissues belong in the Green Cart."
+    },
+
+    "tissue paper": {
+        bin: "Organics",
+        info: "Used facial tissues belong in the Green Cart."
+    },
+
+    "napkin": {
+        bin: "Organics",
+        info: "Used paper napkins belong in the Green Cart."
+    },
+
+    "houseplant": {
+        bin: "Organics",
+        info: "Houseplants are accepted in the Green Cart."
+    },
+
+    "paper egg carton": {
+        bin: "Organics",
+        info: "Paper egg cartons are accepted in the Green Cart."
+    },
+
+
+    // RECYCLING
+
+    "paper": {
+        bin: "Recycling",
+        info: "Clean paper belongs in paper recycling."
+    },
+
+    "printer paper": {
+        bin: "Recycling",
+        info: "Clean, dry printer paper can go in recycling."
+    },
+
+    "office paper": {
+        bin: "Recycling",
+        info: "Clean office paper belongs in recycling."
+    },
+
+    "notebook paper": {
+        bin: "Recycling",
+        info: "Recycle loose notebook paper."
+    },
+
+    "loose paper": {
+        bin: "Recycling",
+        info: "Clean, dry loose paper belongs in recycling."
+    },
+
+    "junk mail": {
+        bin: "Recycling",
+        info: "Paper mail and flyers can go in recycling."
+    },
+
+    "flyer": {
+        bin: "Recycling",
+        info: "Clean paper flyers belong in recycling."
+    },
+
+    "paper bag": {
+        bin: "Recycling",
+        info: "Clean, dry paper bags can be recycled."
+    },
+
+    "shredded paper": {
+        bin: "Recycling",
+        info: "Place shredded paper in a clear, tied plastic bag."
+    },
+
+    "magazines": {
+        bin: "Recycling",
+        info: "Magazines can go in paper recycling."
+    },
+
+    "magazine": {
+        bin: "Recycling",
+        info: "Magazines can go in paper recycling."
+    },
+
+    "newspaper": {
+        bin: "Recycling",
+        info: "Keep newspaper clean and dry."
+    },
+
+    "envelope": {
+        bin: "Recycling",
+        info: "Paper envelopes can be recycled."
+    },
+
+    "plastic bottle": {
+        bin: "Recycling",
+        info: "Empty the bottle before recycling."
+    },
+
+    "water bottle": {
+        bin: "Recycling",
+        info: "Empty the plastic bottle before recycling."
+    },
+
+    "milk carton": {
+        bin: "Recycling",
+        info: "Empty the carton before recycling."
+    },
+
+    "juice carton": {
+        bin: "Recycling",
+        info: "Empty the carton before recycling."
+    },
+
+    "aluminum can": {
+        bin: "Recycling",
+        info: "Empty the can before recycling."
+    },
+
+    "tin can": {
+        bin: "Recycling",
+        info: "Empty metal food cans before recycling."
+    },
+
+    "glass jar": {
+        bin: "Recycling",
+        info: "Empty the jar and remove its lid."
+    },
+
+    "glass bottle": {
+        bin: "Recycling",
+        info: "Empty glass bottles before recycling."
+    },
+
+    "cardboard": {
+        bin: "Recycling",
+        info: "Flatten clean cardboard before recycling."
+    },
+
+    "cereal box": {
+        bin: "Recycling",
+        info: "Flatten the empty cardboard box."
+    },
+
+    "plastic container": {
+        bin: "Recycling",
+        info: "Empty the container before recycling."
+    },
+
+    "yogurt container": {
+        bin: "Recycling",
+        info: "Empty the container before recycling."
+    },
+
+    "pizza box": {
+        bin: "Recycling",
+        info: "Check local recycling guidance for pizza boxes."
+    },
+
+    "chip bag": {
+        bin: "Recycling",
+        info: "Check local recycling guidance for chip bags."
+    },
+
+    "snack wrapper": {
+        bin: "Recycling",
+        info: "Check local recycling guidance for snack wrappers."
+    },
+
+    "foam packaging": {
+        bin: "Recycling",
+        info: "Check local recycling guidance for foam packaging."
+    },
+
+
+    // GARBAGE
+
+    "diaper": {
+        bin: "Garbage",
+        info: "Place diapers in garbage."
+    },
+
+    "pet waste": {
+        bin: "Garbage",
+        info: "Pet waste belongs in garbage."
+    },
+
+    "broken ceramic": {
+        bin: "Garbage",
+        info: "Wrap broken ceramics safely before disposal."
+    },
+
+    "drinking glass": {
+        bin: "Garbage",
+        info: "Drinking glasses are not accepted in glass-container recycling."
+    },
+
+    "clothes hanger": {
+        bin: "Garbage",
+        info: "Household clothes hangers belong in garbage."
+    },
+
+    "furnace filter": {
+        bin: "Garbage",
+        info: "Used household furnace filters belong in garbage."
+    },
+
+    "vacuum bag": {
+        bin: "Garbage",
+        info: "Used vacuum bags belong in garbage."
+    },
+
+    "dryer sheet": {
+        bin: "Garbage",
+        info: "Used dryer sheets belong in garbage."
+    },
+
+    "sanitizing wipe": {
+        bin: "Garbage",
+        info: "Used sanitizing wipes belong in garbage."
+    },
+
+    "light bulb": {
+        bin: "Garbage",
+        info: "Regular light bulbs belong in garbage. Other bulb types may need special disposal."
+    },
+
+
+    // SPECIAL DISPOSAL
+
+    "battery": {
+        bin: "Special battery drop-off",
+        info: "Take household batteries to an approved battery collection point."
+    },
+
+    "batteries": {
+        bin: "Special battery drop-off",
+        info: "Take household batteries to an approved battery collection point."
+    }
+
+};
+
+
+// SEARCH ALIASES
+
+const aliases = {
+    "bottle": "plastic bottle",
+    "banana": "banana peel",
+    "can": "aluminum can"
+};
+
+
+// FIND AN ITEM
+
+function findItem() {
+
+    let input = document.getElementById("itemInput").value.toLowerCase().trim();
+
+    input = aliases[input] || input;
+
+    const result = document.getElementById("result");
+
+    if (items[input]) {
+
+        result.innerHTML = `
+            <div class="result-card">
+                <p class="eyebrow">YOUR DISPOSAL GUIDE</p>
+                <h2>${items[input].bin}</h2>
+                <p>${items[input].info}</p>
+            </div>
+        `;
+
+    } else {
+
+        result.innerHTML = `
+            <div class="result-card">
+                <h2>Item not found</h2>
+                <p>Try another everyday item.</p>
+            </div>
+        `;
+
+    }
+}
+
+
+// ======================================
+// SIGN UP / LOGIN
+// ======================================
+
+let authMode = "signup";
+
+function switchMode() {
+
+    authMode = authMode === "signup" ? "login" : "signup";
+
+    document.getElementById("authHeading").textContent =
+        authMode === "signup" ? "Create your account" : "Welcome back!";
+
+    document.getElementById("authDescription").textContent =
+        authMode === "signup"
+            ? "Join the Waste Guide community."
+            : "Log in to continue your sustainability journey.";
+
+    document.getElementById("signupFields").hidden =
+        authMode === "login";
+
+    document.getElementById("authButton").textContent =
+        authMode === "signup" ? "Create Account" : "Log In";
+
+    document.getElementById("switchAuth").textContent =
+        authMode === "signup"
+            ? "Already have an account? Log in"
+            : "New here? Create an account";
+
+    document.getElementById("authMessage").textContent = "";
+}
+
+
+async function signUp() {
+
+    if (SUPABASE_URL === "YOUR_PROJECT_URL" ||
+        SUPABASE_KEY === "YOUR_PUBLISHABLE_KEY") {
+
+        showAuthMessage("Add your Supabase Project URL and Publishable Key first.");
+        return;
+    }
+
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+    const username = document.getElementById("signupUsername").value.trim();
+
+    if (!email || !password || !username) {
+        showAuthMessage("Please fill in all the fields.");
+        return;
+    }
+
+    if (password.length < 8) {
+        showAuthMessage("Your password must be at least 8 characters.");
+        return;
+    }
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+            data: {
+                username: username
             }
+        }
+    });
 
+    if (error) {
+        showAuthMessage(error.message);
+        return;
+    }
+
+    if (data.session) {
+        showAuthMessage("Account created!");
+        showDashboard(data.user);
+    } else {
+        showAuthMessage("Account created! Check your email to confirm it, then log in.");
+    }
+}
+
+
+async function logIn() {
+
+    if (SUPABASE_URL === "YOUR_PROJECT_URL" ||
+        SUPABASE_KEY === "YOUR_PUBLISHABLE_KEY") {
+
+        showAuthMessage("Add your Supabase Project URL and Publishable Key first.");
+        return;
+    }
+
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+
+    if (!email || !password) {
+        showAuthMessage("Enter your email and password.");
+        return;
+    }
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        showAuthMessage(error.message);
+        return;
+    }
+
+    showDashboard(data.user);
+}
+
+
+function showAuthMessage(message) {
+    document.getElementById("authMessage").textContent = message;
+}
+
+
+async function logOut() {
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        showAuthMessage(error.message);
+        return;
+    }
+
+    document.getElementById("dashboard").hidden = true;
+    document.getElementById("authPanel").hidden = false;
+}
+
+
+// ======================================
+// PROFILE AND GOALS
+// ======================================
+
+let currentUserId = null;
+
+function showDashboard(user) {
+
+    currentUserId = user.id;
+
+    const username =
+        user.user_metadata?.username || user.email;
+
+    document.getElementById("welcome").textContent =
+        "Welcome back, " + username + "!";
+
+    document.getElementById("profileEmail").textContent =
+        user.email;
+
+    document.getElementById("authPanel").hidden = true;
+    document.getElementById("dashboard").hidden = false;
+
+    loadGoals();
+}
+
+
+function getGoalStorageKey(index) {
+    return "wasteGuideGoal_" + currentUserId + "_" + index;
+}
+
+
+function loadGoals() {
+
+    const goals = document.querySelectorAll(".goal");
+
+    goals.forEach((goal, index) => {
+
+        goal.checked =
+            localStorage.getItem(getGoalStorageKey(index)) === "true";
+
+        goal.onchange = () => {
+
+            localStorage.setItem(
+                getGoalStorageKey(index),
+                goal.checked
+            );
+
+            updateProgress();
         };
 
+    });
 
-        // SEARCH ALIASES
-
-        const aliases = {
-            "bottle": "plastic bottle",
-            "banana": "banana peel",
-            "can": "aluminum can"
-        };
+    updateProgress();
+}
 
 
-        // FIND AN ITEM
+function updateProgress() {
 
-        function findItem() {
+    const goals = document.querySelectorAll(".goal");
 
-            let input = document.getElementById("itemInput").value.toLowerCase().trim();
+    const completed =
+        document.querySelectorAll(".goal:checked").length;
 
-            input = aliases[input] || input;
+    document.getElementById("progressCount").textContent =
+        completed + " / " + goals.length;
 
-            const result = document.getElementById("result");
+    document.getElementById("progressFill").style.width =
+        (completed / goals.length * 100) + "%";
 
-            if (items[input]) {
+    document.getElementById("progressMessage").textContent =
+        completed === goals.length
+            ? "Amazing! You've completed every goal!"
+            : completed === 0
+            ? "Your journey starts here!"
+            : "Keep going! Every action makes a difference.";
 
-                result.innerHTML = `
-                    <div class="result-card">
-                        <p class="eyebrow">YOUR DISPOSAL GUIDE</p>
-                        <h2>${items[input].bin}</h2>
-                        <p>${items[input].info}</p>
-                    </div>
-                `;
-
-            } else {
-
-                result.innerHTML = `
-                    <div class="result-card">
-                        <h2>Item not found</h2>
-                        <p>Try another everyday item.</p>
-                    </div>
-                `;
-
-            }
-
-        }
+}
 
 
-        // SAVE PROFILE
+// ======================================
+// CHECK EXISTING LOGIN SESSION
+// ======================================
 
-        function saveProfile() {
+async function checkLogin() {
 
-            const name = document.getElementById("username").value.trim();
+    if (SUPABASE_URL === "YOUR_PROJECT_URL" ||
+        SUPABASE_KEY === "YOUR_PUBLISHABLE_KEY") {
+        return;
+    }
 
-            if (name === "") {
-                document.getElementById("welcome").textContent = "Please enter a username!";
-                return;
-            }
+    const { data, error } = await supabaseClient.auth.getSession();
 
-            document.getElementById("welcome").textContent = "Welcome, " + name + "!";
+    if (error) {
+        showAuthMessage(error.message);
+        return;
+    }
 
-            document.getElementById("profileMessage").textContent =
-                "You're ready to make a difference!";
+    if (data.session) {
+        showDashboard(data.session.user);
+    }
+}
 
-        }
+if (authMode === "signup") {
+    document.getElementById("signupFields").hidden = false;
+}
 
-    </script>
+document.getElementById("authButton").addEventListener("click", () => {
+    if (authMode === "signup") {
+        signUp();
+    } else {
+        logIn();
+    }
+});
+
+checkLogin();
+
+</script>
 
 </body>
 </html>
