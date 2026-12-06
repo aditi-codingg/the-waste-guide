@@ -256,10 +256,8 @@ const items = {
         info: "Take to an approved electronic waste drop-off location."
     }
 };
-
 function findItem() {
-    const input = document.getElementById("itemInput").value
-        .trim().toLowerCase();
+    const input = document.getElementById("itemInput").value.trim().toLowerCase();
     const result = document.getElementById("result");
 
     if (items[input]) {
@@ -274,6 +272,14 @@ function findItem() {
         `;
     }
 }
+
+document.querySelector(".search-box button").addEventListener("click", findItem);
+
+document.getElementById("itemInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        findItem();
+    }
+});
 </script>
 </body>
 </html>
