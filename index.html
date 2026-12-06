@@ -221,7 +221,7 @@
 const items = {
 
     // ORGANICS
-
+      
     "pizza": {
         bin: "Organics",
         info: "Leftover pizza belongs in your Green Cart."
@@ -471,13 +471,27 @@ const items = {
 
     // SPECIAL DISPOSAL
 
-    "battery": {
-        bin: "Special battery drop-off",
-        info: "Take household batteries to an approved battery collection point."
-    },
-    "batteries": {
-        bin: "Special battery drop-off",
-        info: "Take household batteries to an approved battery collection point."
+  category: "Special disposal",
+ 
+    name: "Cell Phone",
+  aliases: ["phone", "mobile phone", "smartphone", "iphone", "android phone"],
+  instructions: "Take to an approved electronic waste drop-off location.",
+  reason: "Cell phones contain materials that require specialized recycling."
+}
+    {
+  category: "Special disposal",
+  name: "Batteries",
+  aliases: [
+    "battery",
+    "batteries",
+    "AA battery",
+    "AAA battery",
+    "rechargeable battery",
+    "lithium battery",
+    "phone battery"
+  ],
+  instructions: "Take to an approved battery recycling drop-off location.",
+  reason: "Batteries contain recoverable materials and can create fire risks if disposed of incorrectly."
     }
 
 };
