@@ -5,16 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Waste Guide</title>
-
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css?v=4">
 </head>
-
 <body>
 
 <header>
-    <a href="#home" class="logo">the waste guide<span>.</span></a>
-
+    <a href="#home" class="logo">the waste guide.</a>
     <nav>
         <a href="#home">Home</a>
         <a href="#search">Waste Guide</a>
@@ -26,225 +23,203 @@
 
 <main>
 
-    <!-- HOME -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <p class="eyebrow">A LITTLE CARE GOES A LONG WAY</p>
-
-            <h1>Make room for a <span>greener</span> tomorrow.</h1>
-
-            <p class="home-description">
-                Not sure where something goes? Want to make a difference?
-                Start with the little things. Learn how to sort your waste
-                and make more sustainable choices every day.
-            </p>
-
-            <div class="home-buttons">
-                <a href="#search" class="primary-btn">Find where it goes <span>→</span></a>
-                <a href="#explore" class="secondary-btn">Explore the guide</a>
-            </div>
-
-            <p class="hero-note">Small steps. Real impact. 🌱</p>
+<section id="home" class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">A GREENER FUTURE STARTS HERE</p>
+        <h1>Small changes.<br><span>Cleaner communities.</span></h1>
+        <p class="home-description">
+            Discover how everyday choices can make a difference.
+            Learn about waste, explore environmental issues,
+            and take steps towards a more sustainable future.
+        </p>
+        <div class="home-buttons">
+            <a href="#search" class="primary-btn">Find where it goes <span>→</span></a>
+            <a href="#pollution" class="secondary-btn">Explore sustainability</a>
         </div>
-
-        <div class="hero-art">
-            <div class="sun-decoration"></div>
-            <div class="earth-character">
-                <div class="land land-one"></div>
-                <div class="land land-two"></div>
-                <div class="earth-face">
-                    <span class="eye eye-left"></span>
-                    <span class="eye eye-right"></span>
-                    <span class="smile"></span>
-                </div>
-            </div>
-            <span class="sparkle sparkle-one">✦</span>
-            <span class="sparkle sparkle-two">✳</span>
-            <span class="leaf-decoration">✿</span>
-            <p class="earth-caption">hello, planet!</p>
-        </div>
-    </section>
-
-    <!-- INTRO STRIP -->
-    <div class="intro-strip">
-        <span>♻️ Waste less</span>
-        <span>🌱 Learn more</span>
-        <span>🌎 Live greener</span>
+        <p class="hero-note">A little knowledge goes a long way 🌱</p>
     </div>
 
-    <!-- EXPLORE -->
-    <section id="explore" class="section">
-        <div class="section-heading">
-            <p class="eyebrow">YOUR GUIDE TO A GREENER DAY</p>
-            <h2>Where should we start?</h2>
-            <p>Explore a topic and find a few ways to make a difference.</p>
-        </div>
-
-        <div class="cards">
-            <div class="card">
-                <div class="card-icon">♻️</div>
-                <h3>Waste Sorting</h3>
-                <p>Not everything belongs in the same bin. Learn where everyday items go.</p>
-                <a href="#search">Explore the waste guide <span>→</span></a>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">🌎</div>
-                <h3>Environmental Issues</h3>
-                <p>Discover some of the problems affecting our planet and communities.</p>
-                <a href="#pollution">Learn about pollution <span>→</span></a>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">🌱</div>
-                <h3>Take Action</h3>
-                <p>Find simple habits that can help make your community a little greener.</p>
-                <a href="#actions">Find ways to help <span>→</span></a>
+    <div class="hero-art">
+        <div class="sun-decoration"></div>
+        <span class="sparkle sparkle-one">✳</span>
+        <span class="sparkle sparkle-two">✦</span>
+        <span class="leaf-decoration">❧</span>
+        <div class="earth-character">
+            <div class="land land-one"></div>
+            <div class="land land-two"></div>
+            <div class="earth-face">
+                <span class="eye"></span>
+                <span class="eye"></span>
+                <span class="smile"></span>
             </div>
         </div>
-    </section>
+        <p class="earth-caption">OUR PLANET, OUR HOME</p>
+    </div>
+</section>
 
-    <!-- WASTE SEARCH -->
-    <section id="search" class="section search-section">
-        <div class="search-content">
-            <p class="eyebrow">THE WASTE GUIDE</p>
-            <h2>Where does it go?</h2>
-            <p>Type in an everyday item and we'll help you find the right disposal method.</p>
+<div class="intro-strip">
+    <span>♻️ Sort waste correctly</span>
+    <span>🌱 Learn something new</span>
+    <span>🌎 Make a difference</span>
+</div>
 
-            <div class="search-box">
-                <input
-                    id="itemInput"
-                    type="text"
-                    placeholder="Try searching 'banana peel'..."
-                    onkeydown="if(event.key === 'Enter') findItem()"
-                >
-                <button onclick="findItem()">Search <span>→</span></button>
+<section id="explore" class="section">
+    <div class="section-heading">
+        <p class="eyebrow">EXPLORE THE GUIDE</p>
+        <h2>Where would you like to start?</h2>
+        <p>Find useful information and discover ways to help the environment.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">♻️</div>
+            <h3>Waste Sorting</h3>
+            <p>Find out how to properly dispose of everyday items.</p>
+            <a href="#search">Explore waste guide <span>→</span></a>
+        </div>
+        <div class="card">
+            <div class="card-icon">🌎</div>
+            <h3>Environmental Issues</h3>
+            <p>Understand pollution and its impact on our planet.</p>
+            <a href="#pollution">Learn about pollution <span>→</span></a>
+        </div>
+        <div class="card">
+            <div class="card-icon">🌱</div>
+            <h3>Take Action</h3>
+            <p>Discover simple ways to make your community greener.</p>
+            <a href="#actions">Make a difference <span>→</span></a>
+        </div>
+    </div>
+</section>
+
+<section id="search" class="section search-section">
+    <div class="search-content">
+        <p class="eyebrow">WASTE SORTING MADE SIMPLE</p>
+        <h2>Not sure where it goes?</h2>
+        <p>Search an everyday item to find the right disposal method.</p>
+        <div class="search-box">
+            <input id="itemInput" type="text" placeholder="Search an item..."
+                onkeydown="if(event.key === 'Enter') findItem()">
+            <button onclick="findItem()">Search</button>
+        </div>
+        <div id="result"></div>
+    </div>
+
+    <div class="search-side">
+        <span class="search-side-icon">🗑️</span>
+        <p class="search-side-title">Every item has a place.</p>
+        <p>Not everything belongs in the same bin. Check before you throw it away!</p>
+    </div>
+</section>
+
+<section id="about" class="about-section">
+    <div class="about-mark">🌿</div>
+    <div>
+        <h2>Dispose better.</h2>
+        <p>Making the right disposal choice starts with knowing where things go.</p>
+    </div>
+</section>
+
+<section id="pollution" class="section">
+    <div class="section-heading">
+        <p class="eyebrow">UNDERSTANDING OUR PLANET</p>
+        <h2>Pollution affects us all.</h2>
+        <p>Learn about the different types of pollution and how they affect our environment.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card pollution-card">
+            <div class="card-icon">🌫️</div>
+            <h3>Air Pollution</h3>
+            <p>Caused by vehicle emissions, factories and burning fossil fuels.</p>
+        </div>
+        <div class="card pollution-card">
+            <div class="card-icon">🌊</div>
+            <h3>Water Pollution</h3>
+            <p>Waste, chemicals and plastics can contaminate our water.</p>
+        </div>
+        <div class="card pollution-card">
+            <div class="card-icon">🌱</div>
+            <h3>Land Pollution</h3>
+            <p>Litter and improper waste disposal can damage ecosystems.</p>
+        </div>
+    </div>
+</section>
+
+<section id="actions" class="section action-section">
+    <div class="section-heading">
+        <p class="eyebrow">MAKE A DIFFERENCE</p>
+        <h2>Small actions matter.</h2>
+        <p>Simple habits can help create a cleaner community.</p>
+    </div>
+
+    <div class="action-list">
+        <div class="action-item"><span>01</span><p>Reduce single-use plastics.</p><span>🌱</span></div>
+        <div class="action-item"><span>02</span><p>Recycle materials correctly.</p><span>♻️</span></div>
+        <div class="action-item"><span>03</span><p>Use reusable water bottles.</p><span>💧</span></div>
+        <div class="action-item"><span>04</span><p>Keep local parks and streets clean.</p><span>🌳</span></div>
+        <div class="action-item"><span>05</span><p>Conserve water and electricity.</p><span>💡</span></div>
+    </div>
+</section>
+
+<section id="profile" class="section profile-section">
+    <div class="section-heading">
+        <p class="eyebrow">YOUR SPACE</p>
+        <h2>My Sustainability Journey</h2>
+        <p>Create your own profile and track your progress!</p>
+    </div>
+
+    <div class="profile-card">
+        <div class="profile-top">
+            <div>
+                <h3 id="welcome">Welcome!</h3>
+                <p>Make this space yours.</p>
             </div>
-
-            <div id="result"></div>
+            <span class="profile-icon">🌿</span>
         </div>
 
-        <div class="search-side">
-            <span class="search-side-icon">🗑️</span>
-            <p class="search-side-title">A better bin starts with a better choice.</p>
-            <p>When in doubt, check before you throw it out!</p>
-        </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about" class="about-section">
-        <div class="about-mark">🌿</div>
-        <div>
-            <p class="eyebrow">WHY IT MATTERS</p>
-            <h2>Good habits start small.</h2>
-            <p>Knowing how to dispose of everyday items is one small way to care for the place we call home.</p>
-        </div>
-    </section>
-
-    <!-- POLLUTION -->
-    <section id="pollution" class="section">
-        <div class="section-heading">
-            <p class="eyebrow">UNDERSTANDING OUR PLANET</p>
-            <h2>A cleaner world starts with awareness.</h2>
-            <p>Learn about different types of pollution and how they affect our environment.</p>
+        <div class="name-entry">
+            <input id="username" type="text" placeholder="Enter your username">
+            <button onclick="saveProfile()">Save Name</button>
         </div>
 
-        <div class="cards">
-            <div class="card pollution-card">
-                <div class="card-icon">☁️</div>
-                <h3>Air Pollution</h3>
-                <p>Vehicle emissions, factories and burning fossil fuels can affect the air we breathe.</p>
-            </div>
-
-            <div class="card pollution-card">
-                <div class="card-icon">💧</div>
-                <h3>Water Pollution</h3>
-                <p>Waste, chemicals and plastics can contaminate lakes, rivers and oceans.</p>
-            </div>
-
-            <div class="card pollution-card">
-                <div class="card-icon">🌳</div>
-                <h3>Land Pollution</h3>
-                <p>Litter and improper waste disposal can damage habitats and ecosystems.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- TAKE ACTION -->
-    <section id="actions" class="section action-section">
-        <div class="section-heading">
-            <p class="eyebrow">LITTLE THINGS ADD UP</p>
-            <h2>What can you do?</h2>
-            <p>You don't have to change everything at once. Start with one simple action.</p>
-        </div>
-
-        <div class="action-list">
-            <div class="action-item"><span>01</span><p>Bring a reusable water bottle.</p><span>💧</span></div>
-            <div class="action-item"><span>02</span><p>Sort your waste correctly.</p><span>♻️</span></div>
-            <div class="action-item"><span>03</span><p>Choose reusable items when possible.</p><span>🛍️</span></div>
-            <div class="action-item"><span>04</span><p>Help keep parks and streets clean.</p><span>🌳</span></div>
-            <div class="action-item"><span>05</span><p>Conserve water and electricity.</p><span>🌱</span></div>
-        </div>
-    </section>
-
-    <!-- PROFILE -->
-    <section id="profile" class="section profile-section">
-        <div class="section-heading">
-            <p class="eyebrow">YOUR SPACE</p>
-            <h2>Your sustainability journey.</h2>
-            <p>Set a few goals and keep track of your progress.</p>
-        </div>
-
-        <div class="profile-card">
-            <div class="profile-top">
+        <div class="progress-area">
+            <div class="progress-heading">
                 <div>
-                    <h3 id="welcome">Welcome!</h3>
-                    <p>Every little action counts.</p>
+                    <p class="eyebrow">YOUR PROGRESS</p>
+                    <h2 id="progressCount">0 / 5</h2>
                 </div>
-                <span class="profile-icon">🌼</span>
+                <span>🌱</span>
             </div>
-
-            <div class="name-entry">
-                <input id="username" type="text" placeholder="Enter your username">
-                <button onclick="saveProfile()">Save name</button>
+            <div class="progress-bar">
+                <div id="progressFill"></div>
             </div>
-
-            <div class="progress-area">
-                <div class="progress-heading">
-                    <div>
-                        <p class="eyebrow">YOUR PROGRESS</p>
-                        <h2 id="progressCount">0 / 5</h2>
-                    </div>
-                    <span>🌱</span>
-                </div>
-
-                <div class="progress-bar">
-                    <div id="progressFill"></div>
-                </div>
-
-                <p id="progressMessage">Your journey starts here!</p>
-            </div>
-
-            <div class="goals">
-                <h3>My Sustainability Goals</h3>
-
-                <label><input type="checkbox" class="goal"> Use a reusable water bottle</label>
-                <label><input type="checkbox" class="goal"> Recycle correctly</label>
-                <label><input type="checkbox" class="goal"> Avoid single-use plastics</label>
-                <label><input type="checkbox" class="goal"> Help keep my community clean</label>
-                <label><input type="checkbox" class="goal"> Save water and electricity</label>
-            </div>
+            <p id="progressMessage">Your journey starts here!</p>
         </div>
-    </section>
+
+        <div class="goals">
+            <h3>My Sustainability Goals</h3>
+            <label><input type="checkbox" class="goal"> Use a reusable water bottle</label>
+            <label><input type="checkbox" class="goal"> Recycle correctly</label>
+            <label><input type="checkbox" class="goal"> Avoid single-use plastics</label>
+            <label><input type="checkbox" class="goal"> Help keep my community clean</label>
+            <label><input type="checkbox" class="goal"> Save water and electricity</label>
+        </div>
+    </div>
+</section>
 
 </main>
 
 <footer>
-    <a href="#home" class="logo">the waste guide<span>.</span></a>
-    <p>Know what goes where.</p>
+    <div>
+        <h3>the waste guide.</h3>
+        <p>Know what goes where.</p>
+    </div>
     <a href="#home" class="back-top">Back to top ↑</a>
 </footer>
 
-<!-- KEEP YOUR EXISTING SCRIPT BELOW THIS LINE -->
+<!-- KEEP YOUR ORIGINAL SCRIPT BELOW THIS LINE -->
+<!-- Paste your existing complete script here, unchanged. -->
+
 </body>
 </html>
