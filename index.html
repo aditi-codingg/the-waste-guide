@@ -379,6 +379,32 @@ document.getElementById("itemInput").addEventListener("keydown", function(event)
     if (event.key === "Enter") {
         findItem();
     }
+});const goals = document.querySelectorAll(".goal");
+
+function updateProgress() {
+    const completed = document.querySelectorAll(".goal:checked").length;
+    const total = goals.length;
+    const percentage = (completed / total) * 100;
+
+    document.getElementById("progressCount").textContent =
+        `${completed} / ${total}`;
+
+    document.getElementById("progressFill").style.width =
+        `${percentage}%`;
+
+    const message = document.getElementById("progressMessage");
+
+    if (completed === 0) {
+        message.textContent = "Your journey starts here!";
+    } else if (completed === total) {
+        message.textContent = "Amazing! You've completed all your goals!";
+    } else {
+        message.textContent = "Great work! Keep going!";
+    }
+}
+
+goals.forEach(goal => {
+    goal.addEventListener("change", updateProgress);
 });
 </script>
 </body>
