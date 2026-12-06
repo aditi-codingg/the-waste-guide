@@ -217,5 +217,63 @@
     </div>
     <a href="#home" class="back-top">Back to top ↑</a>
 </footer>
+    <script>
+const items = {
+    "banana peel": {
+        bin: "Organics",
+        info: "Place in your Green Cart."
+    },
+    "apple": {
+        bin: "Organics",
+        info: "Fruit scraps belong in your Green Cart."
+    },
+    "pizza": {
+        bin: "Organics",
+        info: "Leftover pizza belongs in your Green Cart."
+    },
+    "paper": {
+        bin: "Recycling",
+        info: "Clean paper belongs in paper recycling."
+    },
+    "plastic bottle": {
+        bin: "Recycling",
+        info: "Empty the bottle before recycling."
+    },
+    "cardboard": {
+        bin: "Recycling",
+        info: "Flatten clean cardboard before recycling."
+    },
+    "diaper": {
+        bin: "Garbage",
+        info: "Place diapers in garbage."
+    },
+    "battery": {
+        bin: "Special disposal",
+        info: "Take household batteries to an approved collection point."
+    },
+    "cell phone": {
+        bin: "Special disposal",
+        info: "Take to an approved electronic waste drop-off location."
+    }
+};
+
+function findItem() {
+    const input = document.getElementById("itemInput").value
+        .trim().toLowerCase();
+    const result = document.getElementById("result");
+
+    if (items[input]) {
+        result.innerHTML = `
+            <h3>${items[input].bin}</h3>
+            <p>${items[input].info}</p>
+        `;
+    } else {
+        result.innerHTML = `
+            <h3>Item not found</h3>
+            <p>Try another item or a different spelling.</p>
+        `;
+    }
+}
+</script>
 </body>
 </html>
