@@ -13,21 +13,21 @@ html {
 
 body {
     font-family: 'DM Sans', sans-serif;
-    background: #f8f8f1;
-    color: #263d31;
-    line-height: 1.6;
+    background: #fffdf5;
+    color: #344b3b;
+    line-height: 1.65;
 }
 
 /* HEADER */
 
 header {
     width: 100%;
-    padding: 22px 8%;
+    padding: 20px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #f8f8f1;
-    border-bottom: 1px solid #e5e9df;
+    background: #fffdf5;
+    border-bottom: 1px solid #e9eddf;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -37,18 +37,18 @@ header {
     font-family: 'Outfit', sans-serif;
     font-size: 25px;
     font-weight: 800;
-    color: #315b43;
+    color: #47734e;
     letter-spacing: -1px;
 }
 
 nav {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 26px;
 }
 
 nav a {
-    color: #405448;
+    color: #526653;
     text-decoration: none;
     font-size: 14px;
     font-weight: 600;
@@ -56,7 +56,7 @@ nav a {
 }
 
 nav a:hover {
-    color: #79a47c;
+    color: #82a878;
 }
 
 /* GENERAL SECTIONS */
@@ -74,11 +74,11 @@ h1, h2, h3 {
 h2 {
     font-size: 35px;
     margin-bottom: 15px;
-    color: #294a36;
+    color: #385b40;
 }
 
 .eyebrow {
-    color: #789b79;
+    color: #7b9c70;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -95,22 +95,44 @@ h2 {
     justify-content: center;
     align-items: center;
     text-align: center;
-    background: linear-gradient(135deg, #edf2e8, #f8f8f1);
-    padding: 100px 10%;
+    background: #edf4e7;
+    padding: 90px 10%;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "✿";
+    position: absolute;
+    top: 55px;
+    left: 12%;
+    color: #b5cda5;
+    font-size: 35px;
+    transform: rotate(-15deg);
+}
+
+.hero::after {
+    content: "✿";
+    position: absolute;
+    bottom: 55px;
+    right: 13%;
+    color: #b5cda5;
+    font-size: 29px;
+    transform: rotate(20deg);
 }
 
 .hero h1 {
     max-width: 750px;
     font-size: clamp(42px, 6vw, 68px);
     font-weight: 800;
-    color: #294a36;
+    color: #385b40;
     letter-spacing: -2px;
     margin-bottom: 20px;
 }
 
 .intro {
     max-width: 600px;
-    color: #68786c;
+    color: #687c68;
     font-size: 17px;
     margin-bottom: 32px;
 }
@@ -123,8 +145,9 @@ h2 {
     gap: 10px;
     background: white;
     padding: 9px;
-    border-radius: 15px;
-    box-shadow: 0 8px 30px rgba(45, 75, 52, 0.09);
+    border-radius: 18px;
+    border: 1px solid #e4eadc;
+    box-shadow: 0 8px 25px rgba(65, 93, 59, 0.07);
 }
 
 #itemInput {
@@ -140,9 +163,9 @@ h2 {
 
 button {
     border: none;
-    border-radius: 10px;
+    border-radius: 13px;
     padding: 13px 22px;
-    background: #426c4d;
+    background: #62875c;
     color: white;
     font-family: inherit;
     font-weight: 700;
@@ -151,26 +174,26 @@ button {
 }
 
 button:hover {
-    background: #31573c;
+    background: #496f49;
     transform: translateY(-2px);
 }
 
 .suggestions {
     margin-top: 24px;
-    color: #78877a;
+    color: #778875;
     font-size: 13px;
 }
 
 .suggestions button {
-    background: #e7eee3;
-    color: #42634a;
+    background: #dfead8;
+    color: #4c704d;
     padding: 8px 14px;
     margin: 8px 4px 0;
     font-size: 12px;
 }
 
 .suggestions button:hover {
-    background: #d6e4d2;
+    background: #d0e1c8;
 }
 
 /* SEARCH RESULTS */
@@ -183,14 +206,14 @@ button:hover {
 
 .result-card {
     background: white;
-    border: 1px solid #e2e9de;
-    border-radius: 15px;
+    border: 1px solid #e2eadc;
+    border-radius: 18px;
     padding: 24px;
-    box-shadow: 0 5px 20px rgba(45, 75, 52, 0.06);
+    box-shadow: 0 5px 20px rgba(65, 93, 59, 0.06);
 }
 
 .result-card h3 {
-    color: #315b43;
+    color: #47734e;
     font-size: 22px;
     margin-bottom: 10px;
 }
@@ -205,26 +228,26 @@ button:hover {
 }
 
 .card {
-    background: white;
+    background: #fffefa;
     padding: 28px;
-    border: 1px solid #e6eadf;
-    border-radius: 18px;
+    border: 1px solid #e8ecdf;
+    border-radius: 20px;
     transition: 0.25s;
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 28px rgba(45, 75, 52, 0.09);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(65, 93, 59, 0.08);
 }
 
 .card h3 {
-    color: #315b43;
+    color: #47734e;
     font-size: 21px;
     margin-bottom: 12px;
 }
 
 .card p {
-    color: #718075;
+    color: #718071;
     font-size: 14px;
 }
 
@@ -232,7 +255,7 @@ button:hover {
 
 .about,
 #mission {
-    background: #edf2e8;
+    background: #f0f5e9;
     text-align: center;
 }
 
@@ -240,31 +263,31 @@ button:hover {
 #mission p {
     max-width: 700px;
     margin: 0 auto;
-    color: #68786c;
+    color: #687c68;
 }
 
 #actions {
-    background: #f8f8f1;
+    background: #fffdf5;
 }
 
 /* PROFILE */
 
 #profile {
-    background: #edf2e8;
+    background: #f0f5e9;
 }
 
 .profile-card {
     max-width: 700px;
     margin: 35px auto 0;
     padding: 35px;
-    background: white;
-    border: 1px solid #e2e9de;
+    background: #fffefa;
+    border: 1px solid #e2eadc;
     border-radius: 20px;
-    box-shadow: 0 8px 25px rgba(45, 75, 52, 0.06);
+    box-shadow: 0 8px 25px rgba(65, 93, 59, 0.05);
 }
 
 .profile-card h3 {
-    color: #315b43;
+    color: #47734e;
     font-size: 23px;
     margin-bottom: 15px;
 }
@@ -275,40 +298,40 @@ button:hover {
     width: 100%;
     padding: 14px;
     margin: 8px 0 15px;
-    border: 1px solid #dce5d9;
-    border-radius: 10px;
+    border: 1px solid #dfe8d9;
+    border-radius: 12px;
     font-family: inherit;
     font-size: 14px;
     outline: none;
 }
 
 .profile-card input:focus {
-    border-color: #789b79;
+    border-color: #8eae81;
 }
 
 .profile-card label {
     display: block;
     margin: 13px 0;
-    color: #56685a;
+    color: #566b58;
     font-size: 14px;
 }
 
 .profile-card input[type="checkbox"] {
-    accent-color: #426c4d;
+    accent-color: #62875c;
     margin-right: 9px;
 }
 
 .progress-area {
     margin: 30px 0;
     padding: 22px;
-    background: #f3f6ef;
-    border-radius: 14px;
+    background: #f2f6ed;
+    border-radius: 16px;
 }
 
 .progress-bar {
     height: 10px;
     width: 100%;
-    background: #dfe8db;
+    background: #dfe9d9;
     border-radius: 20px;
     overflow: hidden;
     margin: 12px 0;
@@ -317,13 +340,13 @@ button:hover {
 #progressFill {
     height: 100%;
     width: 0%;
-    background: #6f9b70;
+    background: #82a878;
     border-radius: 20px;
     transition: width 0.3s;
 }
 
 #progressMessage {
-    color: #718075;
+    color: #718071;
     font-size: 13px;
 }
 
@@ -332,8 +355,8 @@ button:hover {
 footer {
     padding: 30px 8%;
     text-align: center;
-    background: #294a36;
-    color: #e6eee3;
+    background: #385b40;
+    color: #edf4e7;
     font-size: 13px;
 }
 
@@ -374,5 +397,13 @@ footer {
 
     .search-box button {
         width: 100%;
+    }
+
+    .hero::before {
+        left: 5%;
+    }
+
+    .hero::after {
+        right: 5%;
     }
 }
